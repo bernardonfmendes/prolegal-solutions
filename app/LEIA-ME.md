@@ -80,3 +80,10 @@ publicando a função `enviar-alertas`. Sem o SQL, a app funciona; só "Terminar
 Cada pessoa (a dona e os convidados) escolhe no menu "A minha cor" a cor dos registos pessoais que
 cria. Esses registos aparecem nessa cor para todos os que os veem, por isso percebe-se logo de quem
 são. Sem cor escolhida, fica a cor da categoria. Activa-se correndo `supabase-cores.sql` no SQL Editor.
+
+## Reforço de segurança (14 dez 2026)
+Correr uma vez `supabase-seguranca.sql` no SQL Editor (pode correr-se mais do que uma vez). Não muda o que a app faz:
+- as funções com poderes especiais deixam de poder ser enganadas por tabelas temporárias;
+- as cores das categorias só aceitam o formato #RRGGBB e os honorários não podem ser negativos;
+- funções novas deixam de ficar abertas à internet por omissão.
+Ninguém passa a ver mais nem menos do que via. Para proteger também a função dos alertas, ver "Proteger a função" em `ALERTAS-INSTALAR.md`.

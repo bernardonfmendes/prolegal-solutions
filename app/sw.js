@@ -1,10 +1,10 @@
 // Prolegal Solutions: service worker. Guarda apenas a "casca" da app para abrir sem ligação.
 // Os dados (reuniões, prazos) vêm sempre do Supabase e nunca são guardados em cache.
-const CACHE = 'prolegal-app-v18';
+const CACHE = 'prolegal-app-v19';
 const SHELL = [
   './',
   'index.html',
-  'app.js?v=18',
+  'app.js?v=19',
   'vendor/supabase.js',
   'config.js',
   'manifest.webmanifest',

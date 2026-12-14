@@ -58,3 +58,25 @@ Cada telemóvel liga-se à parte. Há um botão para desligar no mesmo sítio.
 - Se um telemóvel deixar de aceitar (404 ou 410), a autorização é apagada sozinha.
 - A função devolve um resumo em JSON (enviados, removidos, erros), útil para diagnosticar.
 - A encriptação segue as normas RFC 8291 e RFC 8292 e foi validada contra o vetor de teste oficial. Não usa bibliotecas externas.
+
+## Proteger a função (recomendado)
+
+A função é publicada com `--no-verify-jwt`, por isso qualquer pessoa que saiba o endereço a pode acordar.
+Não mostra dados nem repete avisos, mas gasta execuções. Para só o relógio da base de dados a poder chamar:
+
+1. Inventar um segredo comprido (por exemplo, 40 letras e números ao acaso) e guardá-lo:
+   ```
+   supabase secrets set ALERTAS_SEGREDO=<o-segredo>
+   ```
+2. Publicar a função outra vez (`supabase functions deploy enviar-alertas --no-verify-jwt`).
+3. No SQL Editor, trocar o agendamento para mandar o segredo no cabeçalho:
+   ```sql
+   select cron.unschedule('alertas-prolegal');
+   select cron.schedule('alertas-prolegal', '*/5 * * * *', $$
+     select net.http_post(
+       url := 'https://<REF-DO-PROJETO>.supabase.co/functions/v1/enviar-alertas',
+       headers := '{"Content-Type":"application/json","x-alertas-segredo":"<o-segredo>"}'::jsonb
+     );
+   $$);
+   ```
+Enquanto `ALERTAS_SEGREDO` não estiver posto, a função funciona como antes.

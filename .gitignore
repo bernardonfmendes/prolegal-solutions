@@ -1,0 +1,7 @@
+# segredos: nunca no Git (o repositório é público)
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.DS_Store

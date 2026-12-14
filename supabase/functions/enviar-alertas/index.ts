@@ -141,7 +141,13 @@ async function enviar(sub: any, dados: Record<string, unknown>) {
   return r;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Com o segredo ALERTAS_SEGREDO posto, só o relógio da base de dados (que o envia no cabeçalho)
+  // pode acordar a função. Sem ele, fica como antes: qualquer pedido com a chave anon a acorda.
+  const segredo = Deno.env.get('ALERTAS_SEGREDO');
+  if (segredo && req.headers.get('x-alertas-segredo') !== segredo) {
+    return new Response('sem acesso', { status: 401 });
+  }
   const agora = new Date();
   const relatorio = { reunioes: 0, prazos: 0, enviados: 0, removidos: 0, erros: [] as string[] };
 
