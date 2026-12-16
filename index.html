@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pt_PT">
 <meta property="og:site_name" content="ProLegal Solutions">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://xbase-gestao.xbase.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io https://cloudflareinsights.com https://cckgrpmspyurgmbgtjdu.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="canonical" href="https://prolegalsolutions.pt/">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -652,7 +652,7 @@
         <p class="rv" style="--d:.2s">Escolha como prefere ser contactado: por e-mail, o pedido chega diretamente ao escritório; por WhatsApp, abrimos a conversa com a sua mensagem já escrita.</p>
       </div>
 
-      <form id="request-form" class="req-form rv rv-s rv-fast" novalidate>
+      <form id="request-form" class="req-form rv rv-s rv-fast" novalidate data-x-manual>
         <div class="field" data-f="name">
           <label for="f-name">Nome</label>
           <input id="f-name" type="text" autocomplete="name" maxlength="120" aria-describedby="e-name">
@@ -766,7 +766,7 @@
 <dialog id="policy" aria-labelledby="pol-title">
   <div class="dlg-head"><h2 id="pol-title">Política de Privacidade</h2><button type="button" class="dlg-x" id="policy-x" aria-label="Fechar"></button></div>
   <div class="dlg-body">
-    <p class="upd">Última atualização: 23 de novembro de 2026</p>
+    <p class="upd">Última atualização: 16 de dezembro de 2026</p>
 
     <h3>1. Responsável pelo tratamento</h3>
     <p>ProLegal Solutions, Rua A Gazeta d’Oeiras 2 - 1.º C, 2780-171 Oeiras. Contacto para questões de proteção de dados: geral@prolegalsolutions.pt · (+351) 938 357 708.</p>
@@ -779,6 +779,7 @@
       <li>Analisar o seu pedido e contactá-lo: com base no seu <strong>consentimento</strong> (Regulamento Geral sobre a Proteção de Dados, art. 6.º, n.º 1, al. a)).</li>
       <li>Diligências pré-contratuais e execução do mandato, caso contrate os nossos serviços (art. 6.º, n.º 1, al. b)).</li>
       <li>Cumprimento de obrigações legais e deontológicas da advocacia (art. 6.º, n.º 1, al. c)).</li>
+      <li>Medir as visitas ao site e o uso dos meios de contacto, de forma agregada e sem identificar pessoas: com base no <strong>interesse legítimo</strong> do escritório em conhecer e melhorar o site (art. 6.º, n.º 1, al. f)).</li>
     </ul>
 
     <h3>4. Conservação dos dados</h3>
@@ -786,6 +787,7 @@
       <li><strong>Pedidos de contacto sem contratação:</strong> eliminados no prazo de 6 meses após o último contacto.</li>
       <li><strong>Clientes:</strong> os dados passam a integrar o processo e são conservados durante o período exigido pela lei e pelas regras deontológicas da Ordem dos Advogados, sendo depois eliminados ou anonimizados.</li>
       <li><strong>Autorização:</strong> pode ser retirada a qualquer momento, sem prejudicar o tratamento já realizado.</li>
+      <li><strong>Estatísticas de visitas:</strong> conservadas durante um máximo de 25 meses, sem identificar os visitantes.</li>
     </ul>
 
     <h3>5. Com quem partilhamos os dados</h3>
@@ -795,6 +797,7 @@
       <li><strong>WhatsApp (Meta):</strong> utilizado se escolher o contacto por WhatsApp.</li>
       <li><strong>Prestador de alojamento do site:</strong> pode tratar o endereço IP dos visitantes para servir as páginas.</li>
       <li><strong>Cloudflare Web Analytics:</strong> mede o número de visitas e as páginas mais vistas de forma agregada, sem cookies e sem identificar pessoas.</li>
+      <li><strong>Estatísticas do site (xbase):</strong> contam as visitas, de onde chegam, as secções vistas e os meios de contacto usados, sem cookies e sem guardar nada no seu dispositivo. Não registam o que escreve no formulário. O endereço IP não é guardado: é usado apenas no próprio dia, de forma cifrada e irreversível, para não contar a mesma visita duas vezes.</li>
     </ul>
     <p>Alguns destes prestadores estão sediados fora do Espaço Económico Europeu, pelo que pode ocorrer transferência internacional de dados, ao abrigo das garantias previstas na lei.</p>
 
@@ -805,7 +808,7 @@
     <p>Pode pedir o acesso, a retificação, o apagamento, a limitação, a portabilidade ou a oposição ao tratamento dos seus dados, bem como retirar a autorização, escrevendo para geral@prolegalsolutions.pt. Tem ainda o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD), em www.cnpd.pt.</p>
 
     <h3>8. Cookies</h3>
-    <p>Este site não utiliza cookies. Para estatísticas de visitas, usamos o Cloudflare Web Analytics, que recolhe dados agregados (número de visitas, páginas vistas, país e tipo de dispositivo) sem cookies e sem identificar os visitantes.</p>
+    <p>Este site não utiliza cookies nem guarda informação no seu dispositivo para fins de estatística. Para medir as visitas usamos o Cloudflare Web Analytics, que recolhe dados agregados (número de visitas, páginas vistas, país e tipo de dispositivo), e as estatísticas do site fornecidas pela xbase, que registam de onde chegam as visitas, as secções vistas, o tempo de leitura e os meios de contacto usados (por exemplo, telefone, WhatsApp ou envio do formulário). Nenhum destes serviços identifica os visitantes.</p>
 
     <h3>9. Alterações</h3>
     <p>Esta política pode ser atualizada. A versão em vigor é sempre a publicada nesta página.</p>
@@ -954,7 +957,7 @@
   /* ---- Formulário ---- */
   const EMAIL_ENDPOINT = 'https://formspree.io/f/xwlvgqra';
   const OFFICE_WA = '351938357708';
-  const POLICY_VERSION = '2026-10-22';
+  const POLICY_VERSION = '2026-12-16';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   const form = $('#request-form'), submit = $('#f-submit'), status = $('#f-status');
@@ -1010,9 +1013,10 @@
     return !first;
   }
 
-  function openLink(url) {
+  function openLink(url, alvo) {
     const a = document.createElement('a');
     a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    if (alvo) a.setAttribute('data-x-alvo', alvo); /* estatísticas: conta como contacto por WhatsApp */
     document.body.appendChild(a); a.click(); a.remove();
   }
 
@@ -1026,7 +1030,7 @@
     if (c === 'WhatsApp') {
       const text = 'Olá, sou ' + name + '.\nÁrea do Direito: ' + area + '\nPrefiro ser contactado por WhatsApp.\n\n' + msg;
       const url = 'https://wa.me/' + OFFICE_WA + '?text=' + encodeURIComponent(text);
-      openLink(url);
+      openLink(url, 'Pedido de consulta (WhatsApp)');
       status.className = 'status';
       status.textContent = 'A abrir o WhatsApp com a sua mensagem. Carregue em enviar para concluir. Não abriu? ';
       const a = document.createElement('a');
@@ -1054,6 +1058,8 @@
         signal: ctrl.signal
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      /* estatísticas: um pedido enviado (só o facto, nunca o conteúdo) */
+      document.dispatchEvent(new CustomEvent('xbase', { detail: { k: 'formulario', alvo: 'Pedido de consulta (e-mail)' } }));
       showOk();
     } catch (err) {
       console.warn('Envio falhou:', err);
@@ -1080,5 +1086,7 @@
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0ec704786554ed5966454dc25d701c7"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<!-- Estatísticas xbase (sem cookies): https://xbase-gestao.xbase.workers.dev/x.js -->
+<script src="https://xbase-gestao.xbase.workers.dev/x.js" data-site="prolegal" defer></script>
 </body>
 </html>
