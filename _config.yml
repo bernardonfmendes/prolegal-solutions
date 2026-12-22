@@ -14,5 +14,6 @@ exclude:
   - app/supabase-cores.sql
   - app/supabase-pessoal.sql
   - app/supabase-repeticoes.sql
+  - app/supabase-seguranca.sql
   - app/supabase-series.sql
   - app/supabase.sql
